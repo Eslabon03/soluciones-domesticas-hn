@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones Domésticas y más — Colocación de Personal en Honduras</title>
+  <meta name="description" content="Plataforma de colocación de personal doméstico en San Pedro Sula, Marcala, Lempira, Intibucá, Copán y toda Honduras." />
+  <link rel="icon" type="image/png" href="/logo.png" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="/logo.png" alt="Logo Soluciones Domésticas y más" id="app-logo-img" />
+        </div>
+        <div class="brand-text">
+          <h1>
+            Soluciones Domésticas y más
+            <span class="db-status" id="db-status-badge">Modo Local</span>
+          </h1>
+          <span>San Pedro Sula • Marcala • Lempira • Intibucá • Copán</span>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" aria-label="Módulos de la aplicación">
+        <button class="mode-tab tab-candidate active" data-mode="candidate" id="tab-candidate">
+          👩‍🍳 Busco Trabajo (Voz y Dibujos)
+        </button>
+        <button class="mode-tab" data-mode="employer" id="tab-employer">
+          🏠 Quiero Contratar
+        </button>
+        <button class="mode-tab" data-mode="agency" id="tab-agency">
+          📋 Panel Agencia (<span id="count-badge">3</span>)
+        </button>
+        <button class="mode-tab" data-mode="flyer" id="tab-flyer">
+          🖼️ Crear Ficha Rápida
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== MÓDULO 1: CANDIDATAS (VOZ + DIBUJOS + DNI) ==================== -->
+    <section id="view-candidate" class="view-section active">
+      <div class="candidate-shell">
+        <div class="audio-banner">
+          <button class="speaker-btn-big" id="main-speaker-btn" title="Escuchar instrucciones">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+          <div>
+            <h2 style="font-size:1.2rem; font-weight:900;">Toca el botón blanco para escuchar</h2>
+            <p style="font-size:0.9rem; opacity:0.95;">No necesitas leer ni escribir. Solo toca los dibujos y habla.</p>
+          </div>
+        </div>
+
+        <div class="step-dots">
+          <button class="step-dot active" data-step="1" id="dot-1">1. Qué haces</button>
+          <button class="step-dot" data-step="2" id="dot-2">2. Dónde</button>
+          <button class="step-dot" data-step="3" id="dot-3">3. Horario y Pago</button>
+          <button class="step-dot" data-step="4" id="dot-4">4. Voz, DNI y Celular</button>
+        </div>
+
+        <div class="cand-card">
+          <!-- PASO 1 -->
+          <div class="cand-step active" id="cand-step-1">
+            <div class="step-header">
+              <h3>¿Qué sabes hacer? Toca los dibujos</h3>
+              <button class="mini-speak" data-speak="Paso uno. Toca todos los dibujos de lo que sabes hacer en una casa: cocinar, limpiar, lavar y planchar, cuidar niños, abuelitos o mascotas.">🔊 Escuchar</button>
+            </div>
+            <div class="drawing-grid cols-3" id="cand-skills-grid">
+              <div class="draw-option" data-val="Cocinar">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <rect x="12" y="26" width="40" height="24" rx="6" fill="#FCE4EC" stroke="#D81B60" stroke-width="3"/>
+                  <path d="M8 26h48" stroke="#D81B60" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M24 14c0-3 3-4 3-7M34 14c0-3 3-4 3-7M42 16c0-2 2-3 2-5" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="32" cy="38" r="6" fill="#D81B60"/>
+                </svg>
+                <span class="draw-label">Cocinar</span>
+              </div>
+              <div class="draw-option" data-val="Limpiar">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <path d="M40 10L26 36" stroke="#0D3B86" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M18 34l18 8-6 14-20-8 8-14z" fill="#E8F0FE" stroke="#0D3B86" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M48 22l3 3M52 30h4M44 42l3 3" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Limpiar Casa</span>
+              </div>
+              <div class="draw-option" data-val="Lavar y Planchar">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <path d="M14 44h38c0-10-8-16-20-16H18l-4 16z" fill="#E0F2FE" stroke="#0284C7" stroke-width="3" stroke-linejoin="round"/>
+                  <path d="M24 28v-8h18" stroke="#0284C7" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M12 50h42" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Lavar y Planchar</span>
+              </div>
+              <div class="draw-option" data-val="Cuidar Niños">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="34" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                  <circle cx="26" cy="32" r="2.5" fill="#1E293B"/>
+                  <circle cx="38" cy="32" r="2.5" fill="#1E293B"/>
+                  <path d="M27 40c2.5 3 7.5 3 10 0" stroke="#D81B60" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M28 18c2-4 8-4 8 0" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Cuidar Niños</span>
+              </div>
+              <div class="draw-option" data-val="Adultos Mayores">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 52s-18-10.5-18-24a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 13.5-18 24-18 24z" fill="#FCE4EC" stroke="#D81B60" stroke-width="3"/>
+                  <path d="M32 27v10M27 32h10" stroke="#D81B60" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Cuidar Abuelitos</span>
+              </div>
+              <div class="draw-option" data-val="Mascotas">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="38" r="14" fill="#F3EFE8" stroke="#92400E" stroke-width="3"/>
+                  <ellipse cx="20" cy="28" rx="5" ry="9" transform="rotate(-20 20 28)" fill="#D97706"/>
+                  <ellipse cx="44" cy="28" rx="5" ry="9" transform="rotate(20 44 28)" fill="#D97706"/>
+                  <circle cx="27" cy="36" r="2" fill="#1E293B"/>
+                  <circle cx="37" cy="36" r="2" fill="#1E293B"/>
+                  <ellipse cx="32" cy="42" rx="3.5" ry="2.5" fill="#1E293B"/>
+                </svg>
+                <span class="draw-label">Mascotas</span>
+              </div>
+            </div>
+            <div class="step-nav">
+              <button class="btn-big btn-accent" data-next="2">Siguiente 👉</button>
+            </div>
+          </div>
+
+          <!-- PASO 2 -->
+          <div class="cand-step" id="cand-step-2">
+            <div class="step-header">
+              <h3>¿Dónde puedes trabajar?</h3>
+              <button class="mini-speak" data-speak="Paso dos. Toca la ciudad donde quieres trabajar: San Pedro Sula, Choloma o Villanueva, Tegucigalpa, o si puedes viajar a cualquier parte de Honduras.">🔊 Escuchar</button>
+            </div>
+            <div class="drawing-grid" id="cand-city-grid">
+              <div class="draw-option selected" data-val="San Pedro Sula">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <path d="M10 46L26 22l12 16 8-10 10 18H10z" fill="#E8F0FE" stroke="#0D3B86" stroke-width="3" stroke-linejoin="round"/>
+                  <circle cx="48" cy="18" r="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+                </svg>
+                <span class="draw-label">San Pedro Sula</span>
+                <span class="draw-sub">Ciudad principal</span>
+              </div>
+              <div class="draw-option" data-val="Cortés (Choloma / Villanueva)">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <rect x="14" y="24" width="36" height="24" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+                  <circle cx="22" cy="50" r="4" fill="#1E293B"/>
+                  <circle cx="42" cy="50" r="4" fill="#1E293B"/>
+                  <path d="M14 34h36" stroke="#0284C7" stroke-width="2.5"/>
+                </svg>
+                <span class="draw-label">Choloma / Villanueva</span>
+                <span class="draw-sub">Valle de Sula</span>
+              </div>
+              <div class="draw-option" data-val="Tegucigalpa">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <rect x="16" y="16" width="14" height="34" rx="2" fill="#FCE4EC" stroke="#D81B60" stroke-width="3"/>
+                  <rect x="34" y="26" width="14" height="24" rx="2" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                </svg>
+                <span class="draw-label">Tegucigalpa</span>
+                <span class="draw-sub">Francisco Morazán</span>
+              </div>
+              <div class="draw-option" data-val="Todo Honduras">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="20" fill="#E8F0FE" stroke="#0D3B86" stroke-width="3"/>
+                  <path d="M14 32h36M32 12c6 6 6 34 0 40M32 12c-6 6-6 34 0 40" stroke="#0D3B86" stroke-width="2.5"/>
+                </svg>
+                <span class="draw-label">Todo Honduras</span>
+                <span class="draw-sub">Puedo viajar</span>
+              </div>
+            </div>
+            <div class="step-nav">
+              <button class="btn-big btn-secondary" data-next="1">👈 Atrás</button>
+              <button class="btn-big btn-accent" data-next="3">Siguiente 👉</button>
+            </div>
+          </div>
+
+          <!-- PASO 3 -->
+          <div class="cand-step" id="cand-step-3">
+            <div class="step-header">
+              <h3>¿Cómo quieres trabajar y cuánto ganar?</h3>
+              <button class="mini-speak" data-speak="Paso tres. Escoge si puedes dormir en la casa o ir y venir cada día. Abajo toca cuánto esperas ganar al mes en lempiras.">🔊 Escuchar</button>
+            </div>
+            <div class="drawing-grid cols-3" id="cand-mode-grid" style="margin-bottom:18px;">
+              <div class="draw-option selected" data-val="Dormida adentro">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <path d="M12 44V28h40v16" stroke="#0D3B86" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="16" y="22" width="12" height="6" rx="2" fill="#E8F0FE" stroke="#0D3B86" stroke-width="2.5"/>
+                  <path d="M12 40h40" stroke="#0D3B86" stroke-width="3"/>
+                </svg>
+                <span class="draw-label">Dormida Adentro</span>
+              </div>
+              <div class="draw-option" data-val="Dormida afuera">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="28" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="3"/>
+                  <path d="M32 12v4M32 40v4M16 28h4M44 28h4" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M14 50h36" stroke="#0D3B86" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Ir y Venir</span>
+              </div>
+              <div class="draw-option" data-val="Por días">
+                <span class="check-badge">✓</span>
+                <svg class="illus" viewBox="0 0 64 64" fill="none">
+                  <rect x="14" y="18" width="36" height="32" rx="5" fill="#FCE4EC" stroke="#D81B60" stroke-width="3"/>
+                  <path d="M14 28h36M24 14v8M40 14v8" stroke="#D81B60" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <span class="draw-label">Por Días</span>
+              </div>
+            </div>
+            <p style="font-weight:800; font-family:'Nunito',sans-serif; margin-bottom:10px;">💵 Pago esperado al mes:</p>
+            <div class="drawing-grid" id="cand-pay-grid">
+              <div class="draw-option" data-val="L. 6,500 - 7,500">
+                <span class="check-badge">✓</span>
+                <span class="draw-label" style="color:var(--primary); font-size:1.15rem;">L. 6,500 – 7,500</span>
+                <span class="draw-sub">Básico</span>
+              </div>
+              <div class="draw-option selected" data-val="L. 8,000 - 9,500">
+                <span class="check-badge">✓</span>
+                <span class="draw-label" style="color:var(--primary); font-size:1.15rem;">L. 8,000 – 9,500</span>
+                <span class="draw-sub">Con experiencia</span>
+              </div>
+              <div class="draw-option" data-val="L. 10,000+">
+                <span class="check-badge">✓</span>
+                <span class="draw-label" style="color:var(--primary); font-size:1.15rem;">L. 10,000 +</span>
+                <span class="draw-sub">Cocina / Niñera experta</span>
+              </div>
+              <div class="draw-option" data-val="L. 450 - 600 / día">
+                <span class="check-badge">✓</span>
+                <span class="draw-label" style="color:var(--primary); font-size:1.15rem;">L. 450 – 600 / día</span>
+                <span class="draw-sub">Por días</span>
+              </div>
+            </div>
+            <div class="step-nav">
+              <button class="btn-big btn-secondary" data-next="2">👈 Atrás</button>
+              <button class="btn-big btn-accent" data-next="4">Siguiente 👉</button>
+            </div>
+          </div>
+
+          <!-- PASO 4: VOZ, FOTO/DNI Y CELULAR -->
+          <div class="cand-step" id="cand-step-4">
+            <div class="step-header">
+              <h3>Tu voz, foto y número</h3>
+              <button class="mini-speak" data-speak="Último paso. Toca el micrófono rojo y dinos tu nombre. Si puedes, toma foto de tu rostro y de tu identidad. Luego marca tu celular y toca Enviar.">🔊 Escuchar</button>
+            </div>
+
+            <div class="voice-box">
+              <button class="record-btn" id="record-voice-btn">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="23"/>
+                  <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+              </button>
+              <p id="rec-status" style="font-weight:800; font-family:'Nunito',sans-serif;">Toca el micrófono para decir tu nombre y experiencia</p>
+              <div id="rec-playback" style="margin-top:10px; display:none;">
+                <audio id="cand-audio-preview" controls style="width:100%; max-width:340px;"></audio>
+              </div>
+              <input type="text" id="cand-name-opt" class="text-input-simple" placeholder="(Opcional) Tu nombre" />
+              <input type="text" id="cand-ref-opt" class="text-input-simple" placeholder="(Opcional) Teléfono de un familiar o referencia" />
+            </div>
+
+            <div class="upload-row">
+              <label class="upload-card-btn" id="lbl-cand-photo">
+                <span style="font-size:1.5rem;">🤳</span>
+                <span id="txt-cand-photo">Foto de tu Rostro (Opcional)</span>
+                <input type="file" id="cand-photo-file" accept="image/*" capture="user" style="display:none;" />
+              </label>
+              <label class="upload-card-btn" id="lbl-cand-dni">
+                <span style="font-size:1.5rem;">🪪</span>
+                <span id="txt-cand-dni">Foto de Identidad DNI (Opcional)</span>
+                <input type="file" id="cand-dni-file" accept="image/*" capture="environment" style="display:none;" />
+              </label>
+            </div>
+
+            <p style="font-weight:800; font-family:'Nunito',sans-serif; text-align:center; margin-bottom:8px;">📱 Tu número de celular / WhatsApp:</p>
+            <div class="phone-display" id="cand-phone-display">____-____</div>
+            <div class="keypad" id="cand-keypad">
+              <button class="key-btn" data-digit="1">1</button>
+              <button class="key-btn" data-digit="2">2</button>
+              <button class="key-btn" data-digit="3">3</button>
+              <button class="key-btn" data-digit="4">4</button>
+              <button class="key-btn" data-digit="5">5</button>
+              <button class="key-btn" data-digit="6">6</button>
+              <button class="key-btn" data-digit="7">7</button>
+              <button class="key-btn" data-digit="8">8</button>
+              <button class="key-btn" data-digit="9">9</button>
+              <button class="key-btn del" id="key-clear">Borrar</button>
+              <button class="key-btn" data-digit="0">0</button>
+              <button class="key-btn del" id="key-back">⌫</button>
+            </div>
+
+            <div class="step-nav">
+              <button class="btn-big btn-secondary" data-next="3">👈 Atrás</button>
+              <button class="btn-big btn-primary" id="btn-submit-cand">✅ Enviar mis datos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 2: EMPLEADORES / FAMILIAS ==================== -->
+    <section id="view-employer" class="view-section">
+      <div class="section-intro">
+        <h2>Solicitar Personal Doméstico</h2>
+        <p>Indícanos las características de tu vivienda, tareas y presupuesto en Lempiras.</p>
+      </div>
+
+      <div class="employer-grid">
+        <form class="form-card" id="employer-form">
+          <div class="guarantee-banner">
+            <span style="font-size:1.5rem;">🛡️</span>
+            <div>
+              <strong>Garantía Soluciones Domésticas y más (30 días):</strong><br />
+              Verificamos identidad (DNI), referencias y antecedentes. Si la persona no se adapta en los primeros 30 días, te enviamos un reemplazo sin costo adicional.
+            </div>
+          </div>
+
+          <div class="form-section-title">1. Ubicación y Contacto</div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="emp-name">Tu Nombre Completo *</label>
+              <input type="text" id="emp-name" required placeholder="Ej. María Fernanda López" />
+            </div>
+            <div class="field">
+              <label for="emp-phone">WhatsApp de Contacto *</label>
+              <input type="tel" id="emp-phone" required placeholder="Ej. 9876-5432" />
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="emp-city">Ciudad *</label>
+              <select id="emp-city">
+                <option value="San Pedro Sula">San Pedro Sula, Cortés</option>
+                <option value="Cortés (Choloma / Villanueva)">Choloma / Villanueva / La Lima</option>
+                <option value="Tegucigalpa">Tegucigalpa, F.M.</option>
+                <option value="La Ceiba">La Ceiba, Atlántida</option>
+                <option value="Todo Honduras">Otra ciudad de Honduras</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="emp-colonia">Colonia / Residencial *</label>
+              <input type="text" id="emp-colonia" required placeholder="Ej. Río de Piedras, Los Álamos" />
+            </div>
+          </div>
+
+          <div class="form-section-title">2. Características de la Vivienda</div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="emp-house-type">Tipo de Vivienda</label>
+              <select id="emp-house-type">
+                <option value="Casa 1 planta">Casa de 1 planta</option>
+                <option value="Casa 2+ plantas">Casa de 2 o más plantas</option>
+                <option value="Apartamento">Apartamento</option>
+                <option value="Casa grande / Quinta">Casa grande / Quinta</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="emp-rooms">Habitaciones</label>
+              <select id="emp-rooms">
+                <option value="1-2 habitaciones">1 a 2 habitaciones</option>
+                <option value="3-4 habitaciones" selected>3 a 4 habitaciones</option>
+                <option value="5+ habitaciones">5 o más habitaciones</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="emp-people">Personas en casa</label>
+              <input type="number" id="emp-people" min="1" max="15" value="4" />
+            </div>
+            <div class="field">
+              <label>¿Hay niños, adultos mayores o mascotas?</label>
+              <div class="chip-group" id="emp-household-chips">
+                <button type="button" class="chip-toggle">👶 Niños</button>
+                <button type="button" class="chip-toggle">👵 Adultos mayores</button>
+                <button type="button" class="chip-toggle">🐕 Mascotas</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section-title">3. Tareas, Modalidad y Seguridad</div>
+          <div class="field" style="margin-bottom:14px;">
+            <label>Labores requeridas</label>
+            <div class="chip-group" id="emp-tasks-chips">
+              <button type="button" class="chip-toggle selected">Limpiar</button>
+              <button type="button" class="chip-toggle selected">Cocinar</button>
+              <button type="button" class="chip-toggle">Lavar y Planchar</button>
+              <button type="button" class="chip-toggle">Cuidar Niños</button>
+              <button type="button" class="chip-toggle">Adultos Mayores</button>
+              <button type="button" class="chip-toggle">Mascotas</button>
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="emp-mode">Modalidad</label>
+              <select id="emp-mode">
+                <option value="Dormida adentro">Dormida adentro (Lunes a Sábado)</option>
+                <option value="Dormida afuera">Dormida afuera (Entrada por salida)</option>
+                <option value="Por días">Por días</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="emp-notes">Detalles adicionales</label>
+              <input type="text" id="emp-notes" placeholder="Ej. Comida típica, sin alergias..." />
+            </div>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.9rem; margin-bottom:12px; cursor:pointer;">
+            <input type="checkbox" id="emp-req-verified" checked style="width:18px; height:18px; accent-color:var(--primary);" />
+            Priorizar candidatas con DNI y Antecedentes verificados
+          </label>
+
+          <div class="form-section-title">4. Presupuesto / Salario Ofrecido</div>
+          <div class="salary-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-weight:700;">Salario mensual dispuesto a pagar:</span>
+              <span class="salary-val" id="emp-salary-label">L. 8,500</span>
+            </div>
+            <input type="range" id="emp-salary" min="6000" max="16000" step="500" value="8500" />
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); font-weight:600;">
+              <span>L. 6,000</span><span>L. 11,000</span><span>L. 16,000+</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-big btn-primary" style="width:100%; margin-top:20px;">
+            🔍 Guardar Solicitud y Ver Candidatas Compatibles
+          </button>
+        </form>
+
+        <div class="form-card">
+          <h3 style="font-size:1.2rem; font-weight:900; margin-bottom:6px;">Candidatas Sugeridas</h3>
+          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">Ordenadas por ciudad, tareas, verificación y presupuesto.</p>
+          <div id="employer-matches-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MÓDULO 3: PANEL DE LA AGENCIA ==================== -->
+    <section id="view-agency" class="view-section">
+      <div class="section-intro" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2>Panel de Colocación y Verificación (Agencia)</h2>
+          <p>Revisa DNI, antecedentes, notas de voz y genera fichas para Estados de WhatsApp.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" id="btn-export-csv" class="mini-speak" style="border-color:var(--primary); color:var(--primary); background:var(--primary-light); padding:10px 14px;">
+            📊 Exportar Lista (Excel/CSV)
+          </button>
+          <select id="agency-city-filter" style="padding:10px 14px; border-radius:10px; border:2px solid var(--border); font-weight:700; background:white;">
+            <option value="ALL">Todas las ciudades</option>
+            <option value="San Pedro Sula">San Pedro Sula</option>
+            <option value="Cortés (Choloma / Villanueva)">Cortés (Choloma / Villanueva)</option>
+            <option value="Tegucigalpa">Tegucigalpa</option>
+            <option value="Todo Honduras">Todo Honduras</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="agency-stats-bar" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:18px;"></div>
+
+      <h3 style="font-size:1.15rem; font-weight:900; margin-top:10px; color:var(--accent);">👩‍🍳 Candidatas Registradas</h3>
+      <div class="cards-grid" id="agency-candidates-grid"></div>
+
+      <h3 style="font-size:1.15rem; font-weight:900; margin-top:32px; color:var(--primary);">🏠 Solicitudes de Familias</h3>
+      <div class="cards-grid" id="agency-employers-grid"></div>
+    </section>
+
+    <!-- Modal Visor DNI -->
+    <div id="dni-modal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:200; align-items:center; justify-content:center; padding:16px;">
+      <div style="background:white; border-radius:20px; padding:20px; max-width:440px; width:100%; text-align:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h3 id="dni-modal-title" style="font-family:'Nunito',sans-serif; font-weight:900; color:var(--primary);">Documento de Identidad (DNI)</h3>
+          <button type="button" id="btn-close-dni" style="border:none; background:var(--surface-soft); width:32px; height:32px; border-radius:50%; font-weight:900; cursor:pointer;">✕</button>
+        </div>
+        <img id="dni-modal-img" src="" alt="Foto DNI" style="width:100%; max-height:60vh; object-fit:contain; border-radius:12px; border:1px solid var(--border);" />
+      </div>
+    </div>
+
+    <!-- ==================== MÓDULO 4: CREADOR RÁPIDO DE FICHA WHATSAPP ==================== -->
+    <section id="view-flyer" class="view-section">
+      <div class="section-intro">
+        <h2>Creador Rápido de Ficha para WhatsApp</h2>
+        <p>Solo sube la foto de la candidata, rellena los espacios y descarga la imagen lista para Estados de WhatsApp o Facebook.</p>
+      </div>
+
+      <div class="employer-grid">
+        <div class="form-card">
+          <div class="form-section-title">1. Foto de la Candidata</div>
+          <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px; flex-wrap:wrap;">
+            <label for="flyer-photo-input" class="btn-big btn-accent" style="flex:none; padding:12px 20px; cursor:pointer;">
+              📷 Elegir / Cambiar Foto
+            </label>
+            <input type="file" id="flyer-photo-input" accept="image/*" style="display:none;" />
+            <span id="flyer-photo-name" style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Sin foto seleccionada</span>
+          </div>
+
+          <div class="form-section-title">2. Rellenar los Espacios</div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="fl-name">Nombre de la Candidata</label>
+              <input type="text" id="fl-name" value="Lucy Ramos" />
+            </div>
+            <div class="field">
+              <label for="fl-badge">Etiqueta superior</label>
+              <input type="text" id="fl-badge" value="Perfil recomendado" />
+            </div>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="fl-mode">Disponible para</label>
+              <input type="text" id="fl-mode" value="Dormida Adentro" />
+            </div>
+            <div class="field">
+              <label for="fl-city">Disponible en (Ciudad)</label>
+              <input type="text" id="fl-city" value="San Pedro Sula" />
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label for="fl-exp">Experiencia en (una línea por punto)</label>
+            <textarea id="fl-exp" rows="3">Cuidado de niños desde 2 años en adelante
+Cocina Básica
+Limpieza general del hogar</textarea>
+          </div>
+          <div class="field-row two">
+            <div class="field">
+              <label for="fl-avail">Disponibilidad / Pago</label>
+              <input type="text" id="fl-avail" value="DISPONIBILIDAD INMEDIATA" />
+            </div>
+            <div class="field">
+              <label for="fl-phone">WhatsApp de tu Agencia</label>
+              <input type="text" id="fl-phone" value="+504 9504-2730" />
+            </div>
+          </div>
+          <button type="button" class="btn-big btn-primary" id="btn-download-studio" style="width:100%; margin-top:10px;">
+            ⬇️ Descargar Ficha PNG para WhatsApp
+          </button>
+        </div>
+
+        <div class="form-card" style="text-align:center;">
+          <h3 style="font-size:1.1rem; font-weight:900; margin-bottom:12px; color:var(--primary);">Vista Previa en Vivo</h3>
+          <canvas id="studio-canvas" style="width:100%; max-width:360px; border-radius:16px; border:1px solid var(--border); box-shadow:var(--shadow-md);"></canvas>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
