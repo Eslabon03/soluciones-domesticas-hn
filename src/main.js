@@ -283,11 +283,14 @@ function renderEmployerMatches(customEmp = null) {
     .sort((a, b) => b.match - a.match);
 
   const container = document.getElementById('employer-matches-list');
-  container.innerHTML = sorted.map(c => `
+  container.innerHTML = sorted.map(c => {
+    const firstName = (c.name || 'Candidata').split(' ')[0];
+    const reqMsg = encodeURIComponent(`Hola Soluciones Domésticas y más, me interesa solicitar entrevista con ${firstName} (${c.city}, ${c.mode}, Match ${c.match}%).`);
+    return `
     <div style="border:1px solid var(--border); border-radius:14px; padding:14px; background:var(--bg);">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <strong style="font-family:'Nunito',sans-serif; font-size:1.05rem;">
-          ${c.name} ${c.is_verified ? '🛡️' : ''}
+          ${firstName} ${c.is_verified ? '🛡️ Verificada' : ''}
         </strong>
         <span class="badge-match">${c.match}% Match</span>
       </div>
@@ -299,10 +302,11 @@ function renderEmployerMatches(customEmp = null) {
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <button type="button" class="mini-speak emp-speak-btn" data-txt="${(c.voice_note_text || '').replace(/"/g, '')}">🔊 Escuchar Voz</button>
-        <a class="wa-btn" href="https://wa.me/504${(c.phone || '').replace(/\D/g, '')}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="wa-btn" href="https://wa.me/${AGENCY_WHATSAPP}?text=${reqMsg}" target="_blank" rel="noopener">💬 Pedir Entrevista</a>
       </div>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   container.querySelectorAll('.emp-speak-btn').forEach(btn => {
     btn.addEventListener('click', () => speakText(btn.dataset.txt));
@@ -705,6 +709,33 @@ function exportAgencyCSV() {
   showToast('📊 Lista exportada en CSV para Excel');
 }
 
+const AGENCY_PIN = '2026';
+
+function setAgencyUnlocked(unlocked) {
+  const tabAg = document.getElementById('tab-agency');
+  const tabFl = document.getElementById('tab-flyer');
+  if (unlocked) {
+    sessionStorage.setItem('sdm_agency_ok', '1');
+    tabAg.style.display = 'flex';
+    tabFl.style.display = 'flex';
+  } else {
+    sessionStorage.removeItem('sdm_agency_ok');
+    tabAg.style.display = 'none';
+    tabFl.style.display = 'none';
+    switchMode('candidate');
+  }
+}
+
+function copyShareLink(modeParam, label) {
+  const base = window.location.origin + window.location.pathname;
+  const url = `${base}?modo=${modeParam}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => showToast(`✅ Link para ${label} copiado: ${url}`));
+  } else {
+    showToast(url);
+  }
+}
+
 // ==================== INIT ====================
 async function init() {
   const { backend, initialCandidates } = await detectBackend();
@@ -727,6 +758,38 @@ async function init() {
     document.getElementById('dni-modal').style.display = 'none';
   });
 
+  // PIN & Share links
+  document.getElementById('btn-open-pin').addEventListener('click', () => {
+    if (sessionStorage.getItem('sdm_agency_ok') === '1') {
+      setAgencyUnlocked(true);
+      switchMode('agency');
+    } else {
+      document.getElementById('agency-pin-input').value = '';
+      document.getElementById('pin-modal').style.display = 'flex';
+      document.getElementById('agency-pin-input').focus();
+    }
+  });
+  document.getElementById('btn-cancel-pin').addEventListener('click', () => {
+    document.getElementById('pin-modal').style.display = 'none';
+  });
+  document.getElementById('btn-submit-pin').addEventListener('click', () => {
+    const val = document.getElementById('agency-pin-input').value.trim();
+    if (val === AGENCY_PIN) {
+      document.getElementById('pin-modal').style.display = 'none';
+      setAgencyUnlocked(true);
+      switchMode('agency');
+      showToast('🔓 Panel de Agencia desbloqueado');
+    } else {
+      showToast('❌ PIN incorrecto');
+    }
+  });
+  document.getElementById('btn-lock-agency').addEventListener('click', () => {
+    setAgencyUnlocked(false);
+    showToast('🔒 Panel de Agencia oculto');
+  });
+  document.getElementById('btn-copy-worker-link').addEventListener('click', () => copyShareLink('trabajadora', 'Empleadas'));
+  document.getElementById('btn-copy-emp-link').addEventListener('click', () => copyShareLink('contratar', 'Contratantes'));
+
   candidates = initialCandidates !== null ? initialCandidates : await fetchCandidates();
   employers = await fetchEmployers();
 
@@ -735,6 +798,19 @@ async function init() {
   setupFlyerStudio();
   updateCounts();
   renderEmployerMatches();
+
+  // Check URL ?modo=trabajadora | ?modo=contratar
+  const params = new URLSearchParams(window.location.search);
+  const modo = params.get('modo') || params.get('soy');
+  if (modo === 'contratar' || modo === 'contratante') {
+    switchMode('employer');
+  } else if (modo === 'trabajadora' || modo === 'empleada') {
+    switchMode('candidate');
+  }
+
+  if (sessionStorage.getItem('sdm_agency_ok') === '1') {
+    setAgencyUnlocked(true);
+  }
 }
 
 init();
