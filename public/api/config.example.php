@@ -1,8 +1,8 @@
 <?php
 // Renombra este archivo a config.php en public_html/api/config.php
-// y coloca los datos de la base de datos MySQL que creaste en Hostinger hPanel.
+// y coloca únicamente la contraseña que estableciste en hPanel → Bases de datos.
 
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'u123456789_soluciones'); // Nombre de tu BD en Hostinger
-define('DB_USER', 'u123456789_admin');      // Usuario de tu BD en Hostinger
-define('DB_PASS', 'TU_CONTRASENA_AQUI');    // Contraseña de tu BD en Hostinger
+define('DB_NAME', 'u416278148_soluciones');
+define('DB_USER', 'u416278148_soluciones_app');
+define('DB_PASS', 'PEGA_AQUI_TU_CONTRASENA');
