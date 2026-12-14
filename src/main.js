@@ -528,7 +528,7 @@ function renderStudioFlyer() {
   const city = document.getElementById('fl-city').value || 'San Pedro Sula';
   const expLines = (document.getElementById('fl-exp').value || '').split('\n').map(s => s.trim()).filter(Boolean);
   const avail = document.getElementById('fl-avail').value || 'DISPONIBILIDAD INMEDIATA';
-  const phone = document.getElementById('fl-phone').value || '+504 9504-2730';
+  const phone = document.getElementById('fl-phone').value || '+504 9963-2082';
 
   ctx.fillStyle = '#F8FAFC';
   ctx.fillRect(0, 0, W, H);

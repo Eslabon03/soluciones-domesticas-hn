@@ -21,7 +21,7 @@ Copia `.env.example` a `.env` (o agrégalas en Vercel/Netlify):
 ```env
 VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
 VITE_SUPABASE_ANON_KEY=tu-anon-key
-VITE_AGENCY_WHATSAPP=50495042730
+VITE_AGENCY_WHATSAPP=50499632082
 ```
 *(Si no agregas las llaves todavía, la app funciona automáticamente en **Modo Local** usando el almacenamiento del navegador).*
 
