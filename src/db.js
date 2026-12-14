@@ -11,6 +11,8 @@ const supabase = isSupabaseConfigured ? createClient(SUPABASE_URL, SUPABASE_ANON
 const STORAGE_KEY_CAND = 'sdm_candidates_v2';
 const STORAGE_KEY_EMP = 'sdm_employers_v2';
 
+export let activeBackend = isSupabaseConfigured ? 'supabase' : 'local';
+
 export const seedCandidates = [
   {
     id: 'c1',
@@ -84,10 +86,43 @@ export const seedEmployers = [
   }
 ];
 
-export async function uploadFileToStorage(fileOrBlob, folder = 'uploads') {
+export async function detectBackend() {
+  try {
+    const res = await fetch('/api/candidates.php', { method: 'GET' });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.configured === true) {
+        activeBackend = 'hostinger';
+        return { backend: 'hostinger', initialCandidates: json.data || [] };
+      }
+    }
+  } catch {
+    // No PHP API available (dev or local mode)
+  }
+  return { backend: activeBackend, initialCandidates: null };
+}
+
+export async function uploadFileToStorage(fileOrBlob, folder = 'fotos') {
   if (!fileOrBlob) return null;
 
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    const form = new FormData();
+    const ext = fileOrBlob.type?.includes('audio') ? 'webm' : 'jpg';
+    const filename = fileOrBlob.name || `archivo_${Date.now()}.${ext}`;
+    form.append('file', fileOrBlob, filename);
+    form.append('folder', folder);
+    try {
+      const res = await fetch('/api/upload.php', { method: 'POST', body: form });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.url) return json.url;
+      }
+    } catch {
+      // fallback below
+    }
+  }
+
+  if (activeBackend === 'supabase' && supabase) {
     const ext = fileOrBlob.type?.includes('audio') ? 'webm' : 'png';
     const fileName = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
     const { data, error } = await supabase.storage
@@ -99,7 +134,6 @@ export async function uploadFileToStorage(fileOrBlob, folder = 'uploads') {
     }
   }
 
-  // Fallback local: convertir a Data URL (para fotos pequeñas) o Object URL
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
@@ -109,7 +143,16 @@ export async function uploadFileToStorage(fileOrBlob, folder = 'uploads') {
 }
 
 export async function fetchCandidates() {
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    try {
+      const res = await fetch('/api/candidates.php');
+      if (res.ok) {
+        const json = await res.json();
+        if (json.configured && Array.isArray(json.data)) return json.data;
+      }
+    } catch { /* fallback */ }
+  }
+  if (activeBackend === 'supabase' && supabase) {
     const { data, error } = await supabase
       .from('candidates')
       .select('*')
@@ -120,7 +163,18 @@ export async function fetchCandidates() {
 }
 
 export async function saveCandidate(candidate) {
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    const res = await fetch('/api/candidates.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(candidate)
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data) return json.data;
+    }
+  }
+  if (activeBackend === 'supabase' && supabase) {
     const { data, error } = await supabase.from('candidates').insert([candidate]).select().single();
     if (!error && data) return data;
   }
@@ -132,7 +186,15 @@ export async function saveCandidate(candidate) {
 }
 
 export async function toggleCandidateVerification(id, field, value) {
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    await fetch('/api/candidates.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'verify', id, field, value })
+    });
+    return fetchCandidates();
+  }
+  if (activeBackend === 'supabase' && supabase) {
     await supabase.from('candidates').update({ [field]: value }).eq('id', id);
   }
   const current = await fetchCandidates();
@@ -142,7 +204,16 @@ export async function toggleCandidateVerification(id, field, value) {
 }
 
 export async function fetchEmployers() {
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    try {
+      const res = await fetch('/api/employers.php');
+      if (res.ok) {
+        const json = await res.json();
+        if (json.configured && Array.isArray(json.data)) return json.data;
+      }
+    } catch { /* fallback */ }
+  }
+  if (activeBackend === 'supabase' && supabase) {
     const { data, error } = await supabase
       .from('employers')
       .select('*')
@@ -153,7 +224,18 @@ export async function fetchEmployers() {
 }
 
 export async function saveEmployer(employer) {
-  if (supabase) {
+  if (activeBackend === 'hostinger') {
+    const res = await fetch('/api/employers.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(employer)
+    });
+    if (res.ok) {
+      const json = await res.json();
+      if (json.data) return json.data;
+    }
+  }
+  if (activeBackend === 'supabase' && supabase) {
     const { data, error } = await supabase.from('employers').insert([employer]).select().single();
     if (!error && data) return data;
   }

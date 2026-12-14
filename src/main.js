@@ -2,6 +2,7 @@ import './style.css';
 import {
   AGENCY_WHATSAPP,
   isSupabaseConfigured,
+  detectBackend,
   fetchCandidates,
   saveCandidate,
   toggleCandidateVerification,
@@ -706,8 +707,12 @@ function exportAgencyCSV() {
 
 // ==================== INIT ====================
 async function init() {
+  const { backend, initialCandidates } = await detectBackend();
   const dbBadge = document.getElementById('db-status-badge');
-  if (isSupabaseConfigured) {
+  if (backend === 'hostinger') {
+    dbBadge.textContent = '🗄️ Hostinger MySQL';
+    dbBadge.classList.add('cloud');
+  } else if (isSupabaseConfigured) {
     dbBadge.textContent = '☁️ Conectado a Supabase';
     dbBadge.classList.add('cloud');
   }
@@ -722,7 +727,7 @@ async function init() {
     document.getElementById('dni-modal').style.display = 'none';
   });
 
-  candidates = await fetchCandidates();
+  candidates = initialCandidates !== null ? initialCandidates : await fetchCandidates();
   employers = await fetchEmployers();
 
   setupCandidateModule();
