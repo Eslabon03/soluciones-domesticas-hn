@@ -61,6 +61,9 @@ if ($method === 'POST') {
     $row['has_antecedentes'] = (bool)$row['has_antecedentes'];
     $row['is_verified'] = (bool)$row['is_verified'];
 
+    $skillsTxt = implode(', ', $row['skills']);
+    notifyWhatsApp("👩‍🍳 NUEVA CANDIDATA en Soluciones Domésticas y más:\nNombre: {$row['name']}\nCiudad: {$row['city']}\nModalidad: {$row['mode']}\nPago: {$row['pay']}\nLabores: {$skillsTxt}\nCelular: +504 {$row['phone']}\nVer en Panel: https://solucionesdomesticasymas.com");
+
     echo json_encode(['configured' => true, 'data' => $row]);
     exit;
 }

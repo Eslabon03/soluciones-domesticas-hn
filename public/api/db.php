@@ -63,3 +63,17 @@ try {
     echo json_encode(['configured' => false, 'error' => 'Error de conexión MySQL']);
     exit;
 }
+
+function notifyWhatsApp(string $message): void {
+    if (!defined('CALLMEBOT_APIKEY') || empty(CALLMEBOT_APIKEY)) {
+        return;
+    }
+    $phone = defined('NOTIFY_WHATSAPP') && !empty(NOTIFY_WHATSAPP) ? NOTIFY_WHATSAPP : '50499632082';
+    $url = 'https://api.callmebot.com/whatsapp.php?phone=' . urlencode($phone)
+         . '&text=' . urlencode($message)
+         . '&apikey=' . urlencode(CALLMEBOT_APIKEY);
+
+    $ctx = stream_context_create(['http' => ['timeout' => 3]]);
+    @file_get_contents($url, false, $ctx);
+}
+

@@ -55,6 +55,9 @@ if ($method === 'POST') {
     $row['salary'] = (int)$row['salary'];
     $row['require_verified'] = (bool)$row['require_verified'];
 
+    $tasksTxt = implode(', ', $row['tasks']);
+    notifyWhatsApp("🏠 NUEVA SOLICITUD DE FAMILIA:\nNombre: {$row['name']}\nCiudad: {$row['city']} ({$row['colonia']})\nVivienda: {$row['house_type']}, {$row['rooms']}\nModalidad: {$row['mode']}\nPresupuesto: L. {$row['salary']}/mes\nLabores: {$tasksTxt}\nWhatsApp: +504 {$row['phone']}");
+
     echo json_encode(['configured' => true, 'data' => $row]);
     exit;
 }
